@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Revisa la ortografía de una columna de Excel sin que el archivo salga de tu computadora.">
+<title>Revisor de Excel</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="salto" href="#principal">Ir al contenido</a>
+<header class="barra">
+  <div class="marca"><img src="icono.svg" alt="" width="28" height="28"><h1>Revisor de Excel</h1></div>
+  <button type="button" class="btn plano" id="abrir-dic">Diccionario del equipo</button>
+</header>
+<nav aria-label="Pasos"><ol class="pasos" id="pasos">
+  <li data-paso="cargar" aria-current="step"><button type="button">Archivo</button></li>
+  <li data-paso="elegir"><button type="button" disabled>Columna</button></li>
+  <li data-paso="revisar"><button type="button" disabled>Cambios</button></li>
+</ol></nav>
+<main id="principal" tabindex="-1">
+  <div id="error" class="aviso error" role="alert" hidden></div>
+
+  <section id="v-cargar" aria-labelledby="t-cargar">
+    <h2 id="t-cargar" tabindex="-1">Elige el Excel que quieres revisar</h2>
+    <label class="soltar" id="soltar">
+      <input type="file" id="archivo" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <span class="btn primario" aria-hidden="true">Elegir archivo</span>
+      <span class="solo-raton">o arrástralo aquí</span>
+      <span class="tenue">.xlsx o .xlsm</span>
+    </label>
+    <p class="privado">El archivo se procesa en este navegador. No se envía a ningún servidor.</p>
+  </section>
+
+  <section id="v-elegir" aria-labelledby="t-elegir" hidden>
+    <h2 id="t-elegir" tabindex="-1">¿Qué columna reviso?</h2>
+    <p class="tenue" id="nombre-archivo"></p>
+    <form id="f-elegir">
+      <div class="campos">
+        <div class="campo"><label for="hoja">Hoja</label><select id="hoja"></select></div>
+        <div class="campo"><label for="encabezado">Fila de los encabezados</label><input type="number" id="encabezado" min="0" step="1" inputmode="numeric" aria-describedby="ayuda-enc"><small id="ayuda-enc">Usa 0 si no hay encabezados.</small></div>
+      </div>
+      <fieldset id="columnas"><legend>Columna con el texto</legend><div id="lista-col" class="lista-col"></div></fieldset>
+      <details class="opciones"><summary>Opciones de revisión</summary>
+        <label><input type="checkbox" id="op-may" checked> Poner mayúscula al empezar cada frase</label>
+        <label><input type="checkbox" id="op-nom" checked> No señalar nombres propios</label>
+        <label><input type="checkbox" id="op-sig" checked> No señalar siglas (PLC, ISO)</label>
+      </details>
+      <div class="acciones"><button class="btn primario" id="empezar">Revisar columna</button></div>
+    </form>
+    <div id="progreso" hidden><p id="txt-progreso" role="status">Preparando el diccionario…</p><progress id="barra" max="100"></progress><button type="button" class="btn" id="cancelar">Cancelar</button></div>
+  </section>
+
+  <section id="v-revisar" aria-labelledby="t-revisar" hidden>
+    <h2 id="t-revisar" tabindex="-1">Cambios</h2>
+    <p id="resumen" class="resumen"></p>
+    <div id="vacio-total" class="vacio" hidden><p>No encontré errores en esta columna.</p></div>
+    <div id="mesa">
+      <div class="herramientas">
+        <div class="filtros" role="group" aria-label="Mostrar" id="filtros">
+          <button type="button" data-f="pendiente" aria-pressed="true">Por decidir <b></b></button>
+          <button type="button" data-f="aplicar" aria-pressed="false">Se corrigen <b></b></button>
+          <button type="button" data-f="ignorar" aria-pressed="false">Se dejan igual <b></b></button>
+        </div>
+        <input type="search" id="buscar" placeholder="Buscar palabra" aria-label="Buscar palabra">
+      </div>
+      <p class="explica" id="explica"></p>
+      <div class="lote" id="lote"></div>
+      <ul class="cambios" id="cambios"></ul>
+      <button type="button" class="btn" id="mas" hidden>Mostrar más</button>
+    </div>
+    <div class="pie"><p id="pie-txt"></p><button type="button" class="btn primario" id="descargar">Descargar Excel</button></div>
+  </section>
+</main>
+<div id="avisos" class="flotante" role="status" aria-live="polite"></div>
+
+<dialog id="dic" aria-labelledby="t-dic">
+  <div class="dic-cab"><h2 id="t-dic">Diccionario del equipo</h2><button type="button" class="btn plano" id="cerrar-dic">Cerrar</button></div>
+  <p>Las palabras de esta lista nunca se marcan como error.</p>
+  <form id="f-dic" class="en-linea"><label class="oculto" for="nueva">Palabra nueva</label><input id="nueva" placeholder="Palabra nueva" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Añadir</button></form>
+  <p id="err-dic" class="err-campo" role="alert"></p>
+  <h3>Agregadas en este navegador <span id="n-mias"></span></h3>
+  <ul id="mias" class="palabras"></ul>
+  <h3>Compartidas con el equipo <span id="n-comp"></span></h3>
+  <ul id="comp" class="palabras"></ul>
+  <h3>Compartir tus palabras</h3>
+  <p>Descarga el archivo y envíalo a quien administra la app para que lo suba al repositorio. Es público: no incluyas nombres de personas ni códigos internos.</p>
+  <div class="acciones"><button type="button" class="btn" id="exportar">Descargar diccionario.txt</button><label class="btn" for="importar">Importar archivo<input type="file" id="importar" class="oculto" accept=".txt,text/plain"></label></div>
+</dialog>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

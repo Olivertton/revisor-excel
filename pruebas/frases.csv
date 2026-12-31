@@ -1,0 +1,41 @@
+id,tipo,original,esperado
+1,ortografia,Se reviso la linea 3 y no se encontraron fallas.,Se revisó la línea 3 y no se encontraron fallas.
+2,ortografia,El operador iso el cambio de formato a las 10:30.,El operador hizo el cambio de formato a las 10:30.
+3,ortografia,Hubo un herror en la impresora de etiquetas.,Hubo un error en la impresora de etiquetas.
+4,ortografia,Se detubo la máquina por falta de material.,Se detuvo la máquina por falta de material.
+5,ortografia,Falta rebisar el sensor de la entrada.,Falta revisar el sensor de la entrada.
+6,ortografia,La valvula no sierra correctamente.,La válvula no cierra correctamente.
+7,ortografia,Se nesecita cambiar la banda transportadora.,Se necesita cambiar la banda transportadora.
+8,ortografia,El equipo quedo funcionando despues del ajuste.,El equipo quedó funcionando después del ajuste.
+9,concordancia,Las etiqueta salieron mal pegadas.,Las etiquetas salieron mal pegadas.
+10,concordancia,Los operadores revisó el equipo.,Los operadores revisaron el equipo.
+11,concordancia,La máquina está detenido desde ayer.,La máquina está detenida desde ayer.
+12,concordancia,Se encontraron tres caja dañadas.,Se encontraron tres cajas dañadas.
+13,concordancia,El etiquetas nuevas llegaron tarde.,Las etiquetas nuevas llegaron tarde.
+14,concordancia,El personal del turno de noche reportaron la falla.,El personal del turno de noche reportó la falla.
+15,concordancia,Los rodillos nuevo están en el almacén.,Los rodillos nuevos están en el almacén.
+16,concordancia,Las cajas fue enviadas al almacén.,Las cajas fueron enviadas al almacén.
+17,sintaxis,El reporte de el turno está completo.,El reporte del turno está completo.
+18,sintaxis,Se llevó el material a el almacén.,Se llevó el material al almacén.
+19,sintaxis,Habían muchas cajas en el pasillo.,Había muchas cajas en el pasillo.
+20,sintaxis,Hubieron dos paros durante el turno.,Hubo dos paros durante el turno.
+21,sintaxis,Me di cuenta que faltaba una pieza.,Me di cuenta de que faltaba una pieza.
+22,sintaxis,El técnico va revisar la bomba mañana.,El técnico va a revisar la bomba mañana.
+23,confusion,Haber si mañana llega el repuesto.,A ver si mañana llega el repuesto.
+24,confusion,El técnico a cambiado el filtro.,El técnico ha cambiado el filtro.
+25,confusion,"No se ajustó, si no que se cambió la pieza.","No se ajustó, sino que se cambió la pieza."
+26,confusion,El ayudante hecho aceite en el motor.,El ayudante echó aceite en el motor.
+27,acento,El supervisor pidio que le de el informe.,El supervisor pidió que le dé el informe.
+28,acento,No se sabe porque se paró la línea.,No se sabe por qué se paró la línea.
+29,acento,Aun no llega el técnico.,Aún no llega el técnico.
+30,puntuacion,Quién autorizó el cambio?,¿Quién autorizó el cambio?
+31,mayuscula,se limpió el área de trabajo.,Se limpió el área de trabajo.
+32,repetida,Se cambió el el rodillo dañado.,Se cambió el rodillo dañado.
+33,correcta,Se cambió el rodillo dañado y se reinició el equipo.,Se cambió el rodillo dañado y se reinició el equipo.
+34,correcta,El agua fría salió por la válvula de purga.,El agua fría salió por la válvula de purga.
+35,correcta,"El equipo EQ-104 quedó en espera, sin fallas.","El equipo EQ-104 quedó en espera, sin fallas."
+36,correcta,Pendiente de revisión por el área de calidad.,Pendiente de revisión por el área de calidad.
+37,correcta,Sin novedad.,Sin novedad.
+38,correcta,Checar la computadora del área de empaque.,Checar la computadora del área de empaque.
+39,correcta,Solo se registró un paro de 15 min por atasco.,Solo se registró un paro de 15 min por atasco.
+40,correcta,La mayoría de las cajas llegó en buen estado.,La mayoría de las cajas llegó en buen estado.

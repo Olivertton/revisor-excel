@@ -1,0 +1,2 @@
+# Diccionario compartido del equipo: una palabra por línea.
+# Las líneas que empiezan con # no se usan.
