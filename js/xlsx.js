@@ -14,6 +14,7 @@ const numCol = (s) => [...s].reduce((a, c) => a * 26 + c.charCodeAt(0) - 64, 0);
 const attr = (n, local) => [...n.attributes].find((a) => a.localName === local)?.value;
 // _x000D_ y similares son caracteres de control escapados por Excel
 const desescapar = (s) => s.replace(/_x([0-9A-Fa-f]{4})_/g, (m, h) => { const c = parseInt(h, 16); return c === 13 ? '' : String.fromCharCode(c); });
+const conCabecera = (d) => { const s = new XMLSerializer().serializeToString(d); return s.startsWith('<?xml') ? s : '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s; };
 const textoRico = (n) => {
   const t = hijo(n, 't'); if (t) return desescapar(t.textContent);
   return hijos(n, 'r').map((r) => desescapar(hijo(r, 't')?.textContent ?? '')).join('');
@@ -104,6 +105,14 @@ export class Libro {
     }
     if (!hayEnc && enc > 0) { const row = el('row'); row.setAttribute('r', enc); datos.insertBefore(row, siguiente); celda(row, enc, c1, 'Corregido'); celda(row, enc, c2, 'Errores'); }
     const dim = hijo(raiz, 'dimension'); if (dim) { const a = dim.getAttribute('ref').split(':')[0]; dim.setAttribute('ref', `${a}:${letraCol(c2)}${Math.max(ultima, enc)}`); }
+    // el filtro de la hoja pasa a cubrir también las dos columnas nuevas
+    const af = hijo(raiz, 'autoFilter'); const ma = af && /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(af.getAttribute('ref'));
+    if (ma && Number(ma[2]) === enc && numCol(ma[3]) === c1 - 1) {
+      af.setAttribute('ref', `${ma[1]}${ma[2]}:${letraCol(c2)}${ma[4]}`);
+      const wb = await zip.file('xl/workbook.xml').async('string'); const d = xml(wb); const pos = todos(d, 'sheet').findIndex((s) => s.getAttribute('name') === this.hojas[i].nombre);
+      const nom = todos(d, 'definedName').find((x) => x.getAttribute('name') === '_xlnm._FilterDatabase' && Number(x.getAttribute('localSheetId')) === pos);
+      if (nom) { nom.textContent = nom.textContent.replace(/\$[A-Z]+(\$\d+)$/, `$${letraCol(c2)}$1`); zip.file('xl/workbook.xml', conCabecera(d)); }
+    }
     // ancho de las columnas nuevas
     let cols = hijo(raiz, 'cols'); const lista = cols ? hijos(cols, 'col') : [];
     let ancho = 40; for (const c of lista) if (Number(c.getAttribute('min')) <= col && Number(c.getAttribute('max')) >= col) ancho = Math.max(30, Number(c.getAttribute('width')) || 0);
@@ -114,8 +123,7 @@ export class Libro {
     if (!cols) { cols = el('cols'); raiz.insertBefore(cols, datos); }
     const nueva = el('col'); nueva.setAttribute('min', c1); nueva.setAttribute('max', c2); nueva.setAttribute('width', ancho); nueva.setAttribute('customWidth', '1');
     cols.insertBefore(nueva, hijos(cols, 'col').find((c) => Number(c.getAttribute('min')) > c2) ?? null);
-    let salida = new XMLSerializer().serializeToString(doc); if (!salida.startsWith('<?xml')) salida = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + salida;
-    zip.file(ruta, salida);
+    zip.file(ruta, conCabecera(doc));
     const macro = /\.xlsm$/i.test(this.nombre);
     return zip.generateAsync({ type: 'blob', compression: 'DEFLATE', mimeType: macro ? 'application/vnd.ms-excel.sheet.macroEnabled.12' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
   }

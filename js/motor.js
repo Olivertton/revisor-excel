@@ -138,7 +138,6 @@ export class Motor {
         if ((a.length > 1 || 'ay'.includes(a)) && this.z(a) > 5.6 && this.z(b) > 3.9 && b.length > 1 && this.valida(a) && this.valida(b)) c.set(a + ' ' + b, 1.5);
       }
     }
-    if (!c.size && w.length > 4) for (const p of this.sp.suggest(w).slice(0, 4)) if (/^\p{L}+$/u.test(p) && !/^\p{Lu}+$/u.test(p)) c.set(p, 2.2);
     const punt = (p, k) => k * 2.1 - (p.includes(' ') ? 2.6 : this.z(p.toLowerCase()));
     const l = [...c].map(([palabra, costo]) => ({ palabra, costo, p: punt(palabra, costo) })).sort((a, b) => a.p - b.p);
     let seguro = false;

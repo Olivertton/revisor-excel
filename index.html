@@ -30,6 +30,7 @@
       <span class="btn primario" aria-hidden="true">Elegir archivo</span>
       <span class="solo-raton">o arrástralo aquí</span>
       <span class="tenue">.xlsx o .xlsm</span>
+      <span class="tenue" id="soltar-txt"></span>
     </label>
     <p class="privado">El archivo se procesa en este navegador. No se envía a ningún servidor.</p>
   </section>
@@ -48,6 +49,7 @@
         <label><input type="checkbox" id="op-nom" checked> No señalar nombres propios</label>
         <label><input type="checkbox" id="op-sig" checked> No señalar siglas (PLC, ISO)</label>
       </details>
+      <p class="tenue">Reviso ortografía, acentos y puntuación. La concordancia («las caja») no.</p>
       <div class="acciones"><button class="btn primario" id="empezar">Revisar columna</button></div>
     </form>
     <div id="progreso" hidden><p id="txt-progreso" role="status">Preparando el diccionario…</p><progress id="barra" max="100"></progress><button type="button" class="btn" id="cancelar">Cancelar</button></div>
@@ -55,8 +57,8 @@
 
   <section id="v-revisar" aria-labelledby="t-revisar" hidden>
     <h2 id="t-revisar" tabindex="-1">Cambios</h2>
-    <p id="resumen" class="resumen"></p>
-    <div id="vacio-total" class="vacio" hidden><p>No encontré errores en esta columna.</p></div>
+    <div><p id="origen" class="tenue"></p><p id="resumen"></p></div>
+    <div id="vacio-total" class="vacio" hidden><p>No encontré faltas de ortografía.</p><p class="tenue">La concordancia («las caja», «ellos revisó») no se revisa.</p></div>
     <div id="mesa">
       <div class="herramientas">
         <div class="filtros" role="group" aria-label="Mostrar" id="filtros">
@@ -71,16 +73,16 @@
       <ul class="cambios" id="cambios"></ul>
       <button type="button" class="btn" id="mas" hidden>Mostrar más</button>
     </div>
-    <div class="pie"><p id="pie-txt"></p><button type="button" class="btn primario" id="descargar">Descargar Excel</button></div>
+    <div class="pie"><div id="avisos" class="pie-aviso" role="status" aria-live="polite"></div><p id="pie-txt"></p><button type="button" class="btn primario" id="descargar">Descargar Excel</button></div>
   </section>
 </main>
-<div id="avisos" class="flotante" role="status" aria-live="polite"></div>
 
 <dialog id="dic" aria-labelledby="t-dic">
   <div class="dic-cab"><h2 id="t-dic">Diccionario del equipo</h2><button type="button" class="btn plano" id="cerrar-dic">Cerrar</button></div>
   <p>Las palabras de esta lista nunca se marcan como error.</p>
   <form id="f-dic" class="en-linea"><label class="oculto" for="nueva">Palabra nueva</label><input id="nueva" placeholder="Palabra nueva" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn">Añadir</button></form>
   <p id="err-dic" class="err-campo" role="alert"></p>
+  <p id="info-dic" class="tenue" role="status"></p>
   <h3>Agregadas en este navegador <span id="n-mias"></span></h3>
   <ul id="mias" class="palabras"></ul>
   <h3>Compartidas con el equipo <span id="n-comp"></span></h3>
